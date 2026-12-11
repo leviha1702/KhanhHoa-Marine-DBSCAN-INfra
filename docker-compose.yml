@@ -113,6 +113,16 @@ services:
     depends_on:
       app: { condition: service_healthy }
 
+  # F4.6: hàng đợi riêng cho lô (10.2 #1) - lô dài không chặn lần chạy lẻ (hàng default) và nhập dữ liệu (maintenance).
+  # Số bản theo BATCH_WORKERS (1-2). Job kết thúc lô (FinalizeBatchJob) cũng chạy ở đây.
+  worker-batch:
+    <<: *backend
+    command: ["php", "artisan", "queue:work", "redis", "--queue=batch", "--tries=1", "--timeout=900", "--memory=512"]
+    deploy:
+      replicas: ${BATCH_WORKERS:-1}
+    depends_on:
+      app: { condition: service_healthy }
+
   nginx:
     image: nginx:1.27-alpine
     ports: ["8080:80"]

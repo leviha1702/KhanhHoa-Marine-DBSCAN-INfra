@@ -1,6 +1,6 @@
 # KhanhHoa-Marine-DBSCAN-INfra
 
-Docker compose cho môi trường dev trên máy cá nhân: MySQL 8.4, Redis 7, MinIO, Nginx, PHP-FPM (Laravel), worker hàng đợi, Vite (React). Ba repo đặt cạnh nhau:
+Docker compose cho môi trường dev trên máy cá nhân: MySQL 8.4, Redis 7, MinIO, Nginx, PHP-FPM (Laravel), worker hàng đợi (`worker`: default, maintenance; `worker-batch`: batch cho chạy hàng loạt), Vite (React). Ba repo đặt cạnh nhau:
 
 ```
 KhanhHoa-Marine-DBSCAN/
